@@ -1,0 +1,23 @@
+{
+ "version": "m-ind-v1.2",
+ "grid_n": 7,
+ "grid_r_frac": 0.55,
+ "vis_min_frac": 0.3,
+ "ruler_step": 4,
+ "ruler_gain": 1.0,
+ "ruler_off_px": 1.7,
+ "camera_px": 2.0,
+ "coverage": 0.8,
+ "ff_step": 2,
+ "ff_trim": 0.2,
+ "land_excl": 1,
+ "bnc_excl": 2,
+ "bnc_g_step": 2,
+ "coll_tol_px": 1.5,
+ "coll_min_post": 5,
+ "coll_search": 8,
+ "prom_frac": 0.03,
+ "coll_pre": "quad_window",
+ "bnc_meet_tol": 0.5,
+ "ruler_off_px_collision_projectile": 0.2
+}

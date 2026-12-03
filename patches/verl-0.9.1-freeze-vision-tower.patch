@@ -1,0 +1,90 @@
+diff --git a/verl/workers/config/engine.py b/verl/workers/config/engine.py
+index 6378375..13ca1fa 100644
+--- a/verl/workers/config/engine.py
++++ b/verl/workers/config/engine.py
+@@ -85,6 +85,7 @@ class EngineConfig(BaseConfig):
+         "use_remove_padding",
+         "forward_only",
+         "param_offload",
++        "freeze_vision_tower",
+     }
+     # whether to offload param
+     param_offload: bool = False
+@@ -108,6 +109,8 @@ class EngineConfig(BaseConfig):
+     use_fused_kernels: bool = False
+     # TODO (this may conflict with the one in model config)
+     use_remove_padding: bool = True
++    # [SRM patch] freeze the VLM vision tower (set from actor.freeze_vision_tower by the worker)
++    freeze_vision_tower: bool = False
+ 
+     seed: int = 42
+ 
+diff --git a/verl/workers/engine/fsdp/transformer_impl.py b/verl/workers/engine/fsdp/transformer_impl.py
+index c5cbc35..ea1722f 100644
+--- a/verl/workers/engine/fsdp/transformer_impl.py
++++ b/verl/workers/engine/fsdp/transformer_impl.py
+@@ -89,6 +89,22 @@ logger.setLevel(os.getenv("VERL_LOGGING_LEVEL", "WARN"))
+ device_name = get_device_name()
+ 
+ 
++# [SRM patch] vision-tower freezing for VLMs (Qwen3.5: `model.visual`, incl. its merger/projector)
++_VISION_TOWER_ATTRS = ("model.visual", "visual", "model.vision_tower", "vision_tower")
++
++
++def freeze_vision_tower_(module: torch.nn.Module) -> tuple[str, int]:
++    """Set requires_grad=False on the vision tower. Returns (submodule name, number of frozen tensors)."""
++    for name in _VISION_TOWER_ATTRS:
++        try:
++            tower = module.get_submodule(name)
++        except AttributeError:
++            continue
++        tower.requires_grad_(False)
++        return name, sum(1 for _ in tower.parameters())
++    raise ValueError(f"freeze_vision_tower=True but none of {_VISION_TOWER_ATTRS} exists in {type(module).__name__}")
++
++
+ def _is_scalar_unit_temperature(temperature) -> bool:
+     """Return whether a host scalar temperature makes scaling a no-op."""
+ 
+@@ -496,7 +512,10 @@ class FSDPEngine(BaseEngine):
+     def _build_optimizer(self, module):
+         from verl.workers.config.optimizer import build_optimizer
+ 
+-        optimizer = build_optimizer(module.parameters(), self.optimizer_config)
++        params = module.parameters()
++        if getattr(self.engine_config, "freeze_vision_tower", False):  # [SRM patch]
++            params = [p for p in module.parameters() if p.requires_grad]
++        optimizer = build_optimizer(params, self.optimizer_config)
+ 
+         return optimizer
+ 
+@@ -598,6 +617,14 @@ class FSDPEngine(BaseEngine):
+         if self._is_lora:
+             module = self._build_lora_module(module)
+ 
++        # [SRM patch] freeze the vision tower before FSDP wrapping (training only)
++        if getattr(self.engine_config, "freeze_vision_tower", False) and not self.engine_config.forward_only:
++            if self.engine_config.strategy == "fsdp" and not self.engine_config.use_orig_params:
++                raise ValueError("freeze_vision_tower with strategy=fsdp needs fsdp_config.use_orig_params=True")
++            tower_name, n_frozen = freeze_vision_tower_(module)
++            if self.rank == 0:
++                print(f"[freeze_vision_tower] froze {n_frozen} parameter tensors under '{tower_name}'")
++
+         # Apply QAT before FSDP wrapping (training only)
+         if self._qat_enabled and not self.engine_config.forward_only:
+             module = self._apply_qat(module)
+diff --git a/verl/workers/engine_workers.py b/verl/workers/engine_workers.py
+index b55d4ce..6ed0ca0 100644
+--- a/verl/workers/engine_workers.py
++++ b/verl/workers/engine_workers.py
+@@ -628,6 +628,10 @@ class ActorRolloutRefWorker(Worker, DistProfilerExtension):
+                 self.config.actor.ppo_micro_batch_size_per_gpu
+             )
+             actor_training_config.engine_config.use_remove_padding = model_config.get("use_remove_padding", False)
++            # [SRM patch] actor.freeze_vision_tower was declared but never read in verl 0.9.1
++            actor_training_config.engine_config.freeze_vision_tower = bool(
++                self.config.actor.get("freeze_vision_tower", False)
++            )
+ 
+             if self.config.actor.use_dynamic_bsz:
+                 assert self.config.rollout.log_prob_max_token_len_per_gpu is not None

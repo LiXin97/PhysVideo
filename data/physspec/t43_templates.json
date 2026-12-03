@@ -1,0 +1,178 @@
+{
+ "envs": [
+  {
+   "id": "conservatory",
+   "where": "in a sunlit conservatory",
+   "floor": "the conservatory's tiled floor",
+   "ground": "lab_tile",
+   "prompt": "A sunlit conservatory has flat ceramic floor tiles, a plain cream rear wall, and potted greenery confined to the side edges."
+  },
+  {
+   "id": "library",
+   "where": "in a quiet library alcove",
+   "floor": "the alcove's wooden floor",
+   "ground": "wood_floor",
+   "prompt": "A quiet library alcove has a flat wooden floor, a blank pale rear wall, and bookshelves along the sides under warm lamps."
+  },
+  {
+   "id": "stage",
+   "where": "on a dim theatre rehearsal stage",
+   "floor": "the stage's wooden floor",
+   "ground": "wood_floor",
+   "prompt": "A dim theatre rehearsal stage has a flat wooden deck, a plain charcoal rear curtain, and soft overhead lighting across an uncluttered central area."
+  },
+  {
+   "id": "platform",
+   "where": "on a covered railway platform",
+   "floor": "the platform's concrete floor",
+   "ground": "concrete",
+   "prompt": "A covered railway platform at dusk has smooth flat concrete, a blank pale retaining wall, and support columns confined to the distant edges."
+  },
+  {
+   "id": "courtyard",
+   "where": "in a walled stone courtyard",
+   "floor": "the courtyard's level stone paving",
+   "ground": "rock",
+   "prompt": "A bright walled courtyard has level smooth stone slabs, a plain sand-coloured wall, and an unobstructed central area."
+  },
+  {
+   "id": "airfield",
+   "where": "on a quiet airfield apron",
+   "floor": "the apron's level asphalt surface",
+   "ground": "asphalt",
+   "prompt": "A quiet airfield apron has flat unmarked asphalt, a plain light hangar wall in the background, and crisp daylight over the open surface."
+  },
+  {
+   "id": "terrace",
+   "where": "outside a small coastal café",
+   "floor": "the café terrace's concrete floor",
+   "ground": "concrete",
+   "prompt": "A coastal café terrace in warm evening light has flat concrete flooring, a blank cream wall, and folded chairs tucked along the sides."
+  },
+  {
+   "id": "museum",
+   "where": "inside a softly lit museum alcove",
+   "floor": "the museum alcove's smooth grey floor",
+   "ground": "studio_grey",
+   "prompt": "A dim museum alcove has a smooth flat grey floor, a plain ivory rear wall, and angular sculptures recessed at the side edges."
+  }
+ ],
+ "balls": [
+  [
+   "soccer ball",
+   "white and black synthetic leather",
+   80,
+   [
+    0.2,
+    0.22
+   ]
+  ],
+  [
+   "volleyball",
+   "white and blue synthetic leather",
+   56,
+   [
+    0.205,
+    0.215
+   ]
+  ],
+  [
+   "water polo ball",
+   "yellow textured rubber",
+   82,
+   [
+    0.21,
+    0.22
+   ]
+  ],
+  [
+   "handball",
+   "orange pebbled leather",
+   130,
+   [
+    0.16,
+    0.19
+   ]
+  ],
+  [
+   "large softball",
+   "yellow stitched leather",
+   245,
+   [
+    0.113,
+    0.13
+   ]
+  ],
+  [
+   "foam play ball",
+   "red matte foam",
+   45,
+   [
+    0.12,
+    0.22
+   ]
+  ],
+  [
+   "granite sphere",
+   "grey polished granite",
+   2700,
+   [
+    0.1,
+    0.18
+   ]
+  ],
+  [
+   "wax sphere",
+   "purple smooth solid wax",
+   900,
+   [
+    0.1,
+    0.16
+   ]
+  ]
+ ],
+ "texts": {
+  "freefall": [
+   "Starting motionless {h} m over the floor {where}, a {noun} (diameter {d} m) falls under a steady downward acceleration of {G} metres per second squared.",
+   "{Where}, a {noun} measuring {d} m across drops from a stationary release at {h} m above the floor, accelerating downward at a constant {G} metres per second squared.",
+   "Free fall | setting: {where}; object: {noun}; diameter: {d} m; initial height above the floor: {h} m; initial motion: at rest; uniform downward acceleration: {G} metres per second squared.",
+   "Show a {noun} of diameter {d} m being let go without a push {where}, starting {h} m above the floor and falling with a constant downward acceleration of {G} metres per second squared."
+  ],
+  "projectile": [
+   "A {noun} of diameter {d} m is thrown from ground level {where}, stays airborne for {tf} s, and reaches a peak height equal to {hr} times its horizontal range before landing in a sand pit without bouncing.",
+   "{Where}, a ground-level throw sends a {noun} measuring {d} m across through an arc whose apex is {hr} times the horizontal range above launch level; after {tf} s in the air, it lands in a sand pit and does not rebound.",
+   "Projectile | location: {where}; ball: {noun}; diameter: {d} m; launch: thrown from ground level; apex height: {hr} times the horizontal range; airborne duration: {tf} s; destination: sand pit, with no bounce.",
+   "Show a {noun} with diameter {d} m thrown from the ground {where}; make its flight last {tf} s and its maximum height equal {hr} times its horizontal travel, then let it land in a sand pit without a rebound."
+  ],
+  "bounce": [
+   "A {noun} of diameter {d} m is dropped from rest {h0} m above {floor} {where} and makes multiple visible rebounds; each bounce reaches {r} times the height from which the ball last fell, and {dt} s passes from the initial impact to the next.",
+   "{Where}, a {noun} measuring {d} m across is let go from rest {h0} m above {floor}; multiple rebounds remain visible, each reaching {r} times the preceding drop height, with {dt} s separating the opening floor contact and the following impact.",
+   "Bounce | setting: {where}; surface: {floor}; object: {noun}; diameter: {d} m; release: at rest, {h0} m above the surface; rebound rule: multiply the preceding drop height by {r}; opening impact-to-impact interval: {dt} s; framing: multiple rebounds visible.",
+   "Show a {noun} with diameter {d} m dropped from rest {h0} m above {floor} {where}; keep multiple rebounds in view, scale every rebound peak to {r} times the height from which the ball just fell, and leave {dt} s between the initial floor impact and the next."
+  ],
+  "pendulum": [
+   "A rigid rod carries a {noun} bob of diameter {d} m {where}; released from rest with the rod {th} degrees from vertical, the pendulum completes a full oscillation every {T} s.",
+   "{Where}, a {noun} measuring {d} m across hangs from a rigid rod and is released without an initial push at {th} degrees from vertical; its complete out-and-back cycle lasts {T} s.",
+   "Pendulum | location: {where}; bob: {noun}; bob diameter: {d} m; support: rigid rod; release: at rest, {th} degrees away from vertical; full-cycle duration: {T} s.",
+   "Show a rigid-rod pendulum {where} with a {noun} bob of diameter {d} m; let it go from rest at an angle of {th} degrees to vertical and make each complete oscillation take {T} s."
+  ],
+  "collision": [
+   "An incoming {noun} of diameter {d1} m moves at {v1} m/s toward a stationary {noun} of diameter {d2} m {where}; a head-on collision on the smooth level floor sends the struck ball away at {ratio} times the incoming ball's pre-impact speed.",
+   "{Where}, a {noun} measuring {d1} m across approaches at {v1} m/s along a smooth level floor and hits a resting {noun} measuring {d2} m across head-on; immediately afterward, the struck ball travels at {ratio} times the approach speed.",
+   "Collision | setting: {where}; ball type: {noun}; incoming diameter: {d1} m; target diameter: {d2} m; approach speed: {v1} m/s; target initially at rest; floor: smooth and level; alignment: head-on; target departure speed: {ratio} times the approach speed.",
+   "Make a {noun} of diameter {d1} m travel at {v1} m/s on a smooth level floor {where} and strike a stationary {noun} of diameter {d2} m head-on; give the struck ball an immediate speed of {ratio} times the incoming speed."
+  ],
+  "collision_projectile": [
+   "A {noun} of diameter {d1} m travels at {v1} m/s across a smooth level table {Ht} m above the floor {where} and hits a stationary {noun} of diameter {d2} m head-on; the struck ball departs at {ratio} times the incoming speed, slides off the table's end, and falls to the floor.",
+   "{Where}, a smooth level tabletop stands {Ht} m above the floor; a {noun} measuring {d1} m across approaches at {v1} m/s and collides head-on with a resting {noun} measuring {d2} m across, which immediately moves at {ratio} times the approach speed before sliding off the end and falling to the floor.",
+   "Table collision and fall | location: {where}; ball type: {noun}; incoming diameter: {d1} m; stationary target diameter: {d2} m; incoming speed: {v1} m/s; smooth level tabletop height above floor: {Ht} m; contact: head-on; target speed just after contact: {ratio} times incoming speed; continuation: target slides off the table end and falls to the floor.",
+   "Show a smooth level table {Ht} m above the floor {where}; send a {noun} of diameter {d1} m at {v1} m/s into a stationary {noun} of diameter {d2} m head-on, make the struck ball leave the collision at {ratio} times that incoming speed, and follow it sliding off the table's end and falling to the floor."
+  ],
+  "pendulum_collision": [
+   "A rigid-rod pendulum has a {noun} bob with mass {m1} kg and diameter {d1} m {where}; at the lowest point, the bob moves at {v1} m/s and strikes a stationary {noun2} of mass {m2} kg and diameter {d2} m head-on on a smooth floor, sending the struck ball away at {ratio} times the bob's pre-impact speed.",
+   "{Where}, a {noun} bob of mass {m1} kg and diameter {d1} m swings on a rigid rod and reaches {v1} m/s at the bottom of its arc; it hits a motionless {noun2} of mass {m2} kg and diameter {d2} m resting on a smooth floor head-on, after which the target moves at {ratio} times the bob's speed just before contact.",
+   "Pendulum strike | setting: {where}; rigid-rod bob: {noun}; bob mass: {m1} kg; bob diameter: {d1} m; floor target: {noun2}; target mass: {m2} kg; target diameter: {d2} m; target initially at rest on a smooth floor; contact: head-on at the swing's bottom; bob speed just before contact: {v1} m/s; target departure speed: {ratio} times that bob speed.",
+   "Make a rigid-rod pendulum {where} carry a {noun} bob of mass {m1} kg and diameter {d1} m; have it reach {v1} m/s at its lowest point and strike a resting {noun2} of mass {m2} kg and diameter {d2} m head-on on a smooth floor, giving the struck ball an immediate speed of {ratio} times the bob's pre-impact speed."
+  ]
+ }
+}

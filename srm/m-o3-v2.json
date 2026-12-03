@@ -1,0 +1,6 @@
+{"version": "m-o3-v2",
+ "_note": "EXP-096b: m-o3-v1 values unchanged (ruler, detector, tracker, fits); only the tracked-centre trajectory is refined by srm/centre_refine.py with the 'refine' block. wy chosen on the 30 dev clips (pc10 + dev20) plus the cal120 clips only; never on gate clips.",
+ "owl": "owlv2-base-patch16-ensemble", "owl_text": "{noun}", "owl_score": 0.10, "owl_nms_iou": 0.3, "n_cand": 4,
+ "grid_n": 7, "grid_r_frac": 0.55, "vis_min_frac": 0.3, "static_frac": 0.5, "distinct_iou": 0.5,
+ "ruler_step": 4, "ruler_gain": 1.0, "ruler_off_px": 0.0,
+ "refine": {"blur": 1.2, "top": 0.4, "rad_lo": 0.92, "rad_hi": 1.08, "n_rad": 5, "sig": 1.5, "shift": 0.3, "res": 0.5, "roi": 1.8, "ann": 0.12, "n_it": 3, "wx": 1.0, "wy": 0.3}}

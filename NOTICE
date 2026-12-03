@@ -1,0 +1,80 @@
+NOTICE
+
+Our own code in this package is released under the MIT License (see LICENSE).
+The MIT License does not extend to anything listed below.
+
+1. Third-party material contained in this package
+--------------------------------------------------
+
+a) srm/render_wan.py, the string NEG (lines 43-44)
+   This is the default negative prompt that ships with Wan2.2
+   (https://github.com/Wan-Video/Wan2.2), copied unchanged. Wan2.2 is
+   licensed under Apache-2.0. We left it in its original language on purpose,
+   because it is the exact input our runs used.
+
+b) patches/verl-0.9.1-freeze-vision-tower.patch
+   patches/verl-0.9.1-sample-weight.patch
+   patches/verl-0.9.1-save-now-signal.patch
+   These three .patch files are modifications to verl 0.9.1
+   (https://github.com/verl-project/verl, tag v0.9.1), a project licensed
+   under Apache-2.0. Their context lines are verl source code. The three
+   .patch files are therefore released under Apache-2.0, not under the MIT
+   License. verl itself is not included.
+
+The rest of our code in this package is under the MIT License (see LICENSE).
+
+2. Third-party software and models used but not included
+---------------------------------------------------------
+
+This package imports or calls the software below. It contains none of their
+code or weights. You need to obtain each one yourself and accept its license
+yourself. Distributing our code does not grant you any rights to them.
+
+The list is the license table in the paper appendix. It covers every
+asset used in the paper's experiments, including the baselines, which this
+package neither contains nor imports.
+
+  Asset                                                         License
+  ------------------------------------------------------------  ------------------------------
+  Wan2.2 (Fun-A14B-Control rev. 297be6d, T2V-A14B rev. c8c270b,  Apache-2.0
+    I2V-A14B rev. 206a9ee)
+  VideoX-Fun (commit 4b7b640)                                   Apache-2.0
+  Qwen3.5 (27B rev. fc05dae, 397B-A17B bf16 rev. 8472618,        Apache-2.0
+    FP8 rev. ea5b4f8)
+  Qwen3.8-27B (rev. 1d4bf0f)                                    Apache-2.0
+  verl (0.9.1, with our patches)                                Apache-2.0
+  Qwen3-VL-8B (rev. 0c351dd)                                    Apache-2.0
+  SAM 2.1 (weights rev. 665f8e2, code commit 2b90b9f)           Apache-2.0
+  Grounding DINO (rev. 12bdfa3)                                 Apache-2.0
+  CoTracker3 (weights rev. bf55ea5, code commit 82e02e8)        CC-BY-NC-4.0
+  WMReward, V-JEPA 2 (ViT-L, rev. b3c1679)                      MIT
+  PyBullet (3.2.7)                                              zlib
+  Blender (bpy 4.5.14)                                          GPL-3.0-or-later
+  Morpheus (commit ee3b6ae)                                     MIT
+  Wan2.2 4-step distilled LoRA (lightx2v, rev. 5700441)         Apache-2.0
+  OWLv2 (base, patch16 ensemble, rev. cfd3195)                  Apache-2.0
+  Cosmos-Transfer2.5-2B (depth, rev. ce84403)                   NVIDIA Open Model License
+  VeriPhy (commit 6d9938f)                                      no license file
+  VeriPhy default components                                    see paper appendix
+  GEOPHYS (commit de81c33)                                      MIT (code)
+  VideoCoCo and HY-OmniWeaving                                  Tencent HY Community License
+  PhysAgent (commit 39839c6)                                    CC BY-NC-SA 4.0
+  PhysAgent components                                          see paper appendix
+  NEWTON inference loop (commit 072bda2)                        MIT
+  Genesis (0.3.1)                                               Apache-2.0
+  Qwen-Image-2512 (rev. 25468b9)                                Apache-2.0
+  Qwen-Image-Edit-2511 (rev. 6f3ccc0)                           Apache-2.0
+  OneFormer (ADE20K, Swin-L, rev. 4a5bac8)                      MIT
+  SDXL inpainting (1.0-inpainting-0.1, rev. 115134f)            CreativeML Open RAIL++-M
+  MoGe (ViT-L, weights rev. ad326bf, code commit a8c3734)       MIT
+  RepViT-SAM (commit 298f420)                                   Apache-2.0
+  RealWonder code (commit 51f5f80)                              CC BY-NC-SA 4.0
+
+Two of these need particular care:
+
+- CoTracker3 is licensed for non-commercial use only (CC-BY-NC-4.0).
+  srm/measure.py, srm/measure_ind.py and srm/measure_o3.py import it. These
+  include the independent measurer and the measurer's camera fallback. Running
+  them inherits that restriction.
+- Blender is licensed under GPL-3.0-or-later. srm/render_blender.py runs
+  inside Blender through its Python API (bpy). We do not distribute Blender.

@@ -1,0 +1,16 @@
+diff --git a/verl/utils/dataset/multiturn_sft_dataset.py b/verl/utils/dataset/multiturn_sft_dataset.py
+--- a/verl/utils/dataset/multiturn_sft_dataset.py
++++ b/verl/utils/dataset/multiturn_sft_dataset.py
+@@ -324,6 +324,12 @@
+         print_assembled_message(self.tokenizer, messages, input_ids, loss_mask, attention_mask, tools)
+         self.sanity_check(input_ids, messages, tools, enable_thinking)
+ 
++        # [SRM patch] per-sample loss weight (EXP-045): parquet column "sample_weight" scales this row's loss_mask; absent / NaN -> unchanged int mask.
++        # sft_loss sums log_prob * loss_mask and divides by loss_mask.sum() (batch_num_tokens), so the loss is a weighted token mean.
++        _sw = row_dict.get("sample_weight")
++        if _sw is not None and _sw == _sw:
++            loss_mask = loss_mask.to(torch.float32) * float(_sw)
++
+         # Since the tokenizer may return user-customized results, we need to filter out inconsistent tensor shapes
+         keys_to_remove = []
+         for k, v in multi_modal_inputs.items():

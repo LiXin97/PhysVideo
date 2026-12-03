@@ -1,0 +1,3 @@
+{"version": "m-alt-dev", "owl": "owlv2-base-patch16-ensemble", "owl_text": "{noun}", "owl_score": 0.10,
+ "px_center": 0.5, "ground_plane": "vertical", "min_ray_plane_deg": 15.0, "size_max_dev": 0.20, "size_min_frames": 8,
+ "coverage": 0.8}

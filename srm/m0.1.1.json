@@ -1,0 +1,54 @@
+{
+ "version": "m0.1.1",
+ "thresh": {
+  "box": 0.3,
+  "text": 0.25,
+  "camera_px_per_frame": 2.0,
+  "ruler_cv": 0.15,
+  "coverage": 0.8,
+  "r2": {
+   "freefall": 0.98,
+   "projectile": 0.98,
+   "bounce": 0.95,
+   "pendulum": 0.9,
+   "collision": 0.95
+  },
+  "border_px": 2,
+  "min_area_px": 12,
+  "select": "motion",
+  "n_cand": 3,
+  "static_frac": 0.5,
+  "px_offset": 0.746
+ },
+ "notes": [
+  "m0.1.1 (2026-10-10): composite phenomena use the R² floor of the fit they are measured with (projectile_bounce->bounce, pendulum_collision/collision_projectile->collision); m0.1 raised KeyError on them. Thresholds and single-phenomenon code path unchanged."
+ ],
+ "calibrated_on": "EXP-001 D (train ids 0-39/class)",
+ "D_stats_before_freeze": {
+  "freefall": {
+   "n": 40,
+   "le5": 1.0,
+   "unmeasurable": 0
+  },
+  "projectile": {
+   "n": 40,
+   "le5": 0.95,
+   "unmeasurable": 2
+  },
+  "bounce": {
+   "n": 40,
+   "le5": 1.0,
+   "unmeasurable": 0
+  },
+  "pendulum": {
+   "n": 40,
+   "le5": 1.0,
+   "unmeasurable": 0
+  },
+  "collision": {
+   "n": 40,
+   "le5": 1.0,
+   "unmeasurable": 0
+  }
+ }
+}

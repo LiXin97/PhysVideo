@@ -1,0 +1,5 @@
+{"version": "m-o3-v1",
+ "_note": "EXP-096 third ruler. Values start from m-ind-v1.3 / m0.1.4 (grid, visibility, static_frac, distinct_iou, ruler_step) and m-alt (owl_*); ruler_off_px and owl_score are set on the CALIBRATION-domain Blender renders only (data/physspec/v1 cal split), never on the 340 gate clips.",
+ "owl": "owlv2-base-patch16-ensemble", "owl_text": "{noun}", "owl_score": 0.10, "owl_nms_iou": 0.3, "n_cand": 4,
+ "grid_n": 7, "grid_r_frac": 0.55, "vis_min_frac": 0.3, "static_frac": 0.5, "distinct_iou": 0.5,
+ "ruler_step": 4, "ruler_gain": 1.0, "ruler_off_px": 0.0}

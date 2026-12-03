@@ -1,0 +1,26 @@
+--- a/verl/trainer/ppo/v1/trainer_base.py	2026-10-14 12:33:05.583530517 +0800
++++ b/verl/trainer/ppo/v1/trainer_base.py	2026-10-14 12:33:05.629530544 +0800
+@@ -492,11 +492,21 @@
+                 self._stop_profiling()
+ 
+                 # 2. save checkpoint
+-                if self.config.trainer.save_freq > 0 and (
++                # SRM: an extra save at the end of this step when the signal file exists (fault protection
++                # before a predicted platform stop); the file is removed after the save.
++                _srm_save_now = os.environ.get("SRM_SAVE_NOW_FILE", "/tmp/srm/SAVE_NOW")
++                _srm_save_now_hit = os.path.exists(_srm_save_now)
++                if (self.config.trainer.save_freq > 0 and (
+                     is_last_step or self.global_steps % self.config.trainer.save_freq == 0
+-                ):
++                )) or _srm_save_now_hit:
+                     with marked_timer("save_checkpoint", self.timing_raw, color="green"):
+                         self._save_checkpoint()
++                    if _srm_save_now_hit:
++                        try:
++                            os.remove(_srm_save_now)
++                        except OSError:
++                            pass
++                        logger.warning(f"SRM_SAVE_NOW: extra checkpoint saved at step {self.global_steps}")
+ 
+                 self.on_step_end()
+                 metrics.update(self._consume_sync_metrics())

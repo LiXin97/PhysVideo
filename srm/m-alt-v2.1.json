@@ -1,0 +1,33 @@
+{
+ "version": "m-alt-v2.1",
+ "owl": "owlv2-base-patch16-ensemble",
+ "owl_revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+ "owl_text": "{noun}",
+ "owl_score": 0.1,
+ "owl_nms_iou": 0.3,
+ "sam2_cfg": "configs/sam2.1/sam2.1_hiera_l.yaml",
+ "sam2_ckpt": "<MODELS_ROOT>/sam2.1-hiera-large/sam2.1_hiera_large.pt",
+ "px_center": 0.5,
+ "border_px": 2,
+ "min_area_px": 12,
+ "ground_plane": "vertical",
+ "ground_tol_frac": 0.02,
+ "ground_vz_mps": 0.05,
+ "ground_min_frames": 3,
+ "flat_extent_m": 0.01,
+ "coverage": 0.8,
+ "min_ray_plane_deg": 15.0,
+ "size_max_dev": 0.2,
+ "size_min_frames": 8,
+ "reproj_px_desc": 3.0,
+ "init_box": true,
+ "init_far_diam": 1.5,
+ "init_area_ratio": [
+  0.5,
+  2.0
+ ],
+ "init_cent_diam": 0.5,
+ "v21": true,
+ "size_dilate_px": 2,
+ "size_tol_px": 2.0
+}
